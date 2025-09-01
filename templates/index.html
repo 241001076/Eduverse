@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EcoVerse Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<style>
+body { margin:0; font-family:'Arial',sans-serif; overflow-x:hidden; }
+#particles-js { position:absolute; width:100%; height:100%; z-index:-1; }
+header { text-align:center; padding:50px; font-size:3em; color:#fff; text-shadow:2px 2px 10px #000;}
+.progress { display:flex; justify-content:center; gap:30px; margin-bottom:20px; font-size:1.2em; color:#fff; text-shadow:1px 1px 3px #000; }
+.lessons { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:20px; }
+.lesson-card { width:280px; height:350px; perspective:1000px; cursor:pointer; }
+.card-inner { position:relative; width:100%; height:100%; transition: transform 0.8s; transform-style: preserve-3d; border-radius:20px;}
+.lesson-card:hover .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:20px; display:flex; flex-direction:column; justify-content:center; align-items:center; box-shadow:0 0 20px rgba(0,0,0,0.4);}
+.card-front { background:linear-gradient(135deg,#56ab2f,#a8e063); color:#fff; padding:20px; }
+.card-back { background:linear-gradient(135deg,#ffeb3b,#ffc107); color:#333; transform:rotateY(180deg); padding:20px; text-align:center; }
+a { text-decoration:none; background:#fff; color:#56ab2f; padding:10px 20px; border-radius:15px; margin-top:10px; font-weight:bold; transition:0.3s;}
+a:hover { background:#ff6f00; color:#fff; }
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<header>🌿 EcoVerse 🌿</header>
+<div class="progress">
+    <div>Points: {{ progress.points }}</div>
+    <div>Badges: {{ progress.badges|length }}</div>
+</div>
+<div class="lessons">
+    {% for lesson in lessons %}
+    <div class="lesson-card">
+        <div class="card-inner">
+            <div class="card-front">
+                <h2>{{ lesson.title }}</h2>
+                <p>{{ lesson.content[:100] }}...</p>
+            </div>
+            <div class="card-back">
+                <a href="{{ url_for('lesson', lesson_id=loop.index0) }}">Start Lesson</a>
+                <a href="{{ url_for('quiz', lesson_id=loop.index0) }}">Take Quiz</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+// Particles background
+particlesJS('particles-js', {
+  "particles": {
+    "number": { "value": 80 },
+    "color": { "value": "#00ff00" },
+    "shape": { "type": "circle" },
+    "opacity": { "value": 0.5 },
+    "size": { "value": 3 },
+    "line_linked": { "enable": true, "distance": 150, "color": "#00ff00", "opacity": 0.4, "width": 1 },
+    "move": { "enable": true, "speed": 2 }
+  }
+});
+</script>
+</body>
+</html>
+

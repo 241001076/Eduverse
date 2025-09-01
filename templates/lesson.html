@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ lesson.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+body { margin:0; font-family:'Arial',sans-serif; background:linear-gradient(to right, #56ab2f, #a8e063); color:#fff; display:flex; flex-direction:column; align-items:center; }
+header { font-size:3em; margin:50px 0; text-shadow:2px 2px 10px #000;}
+.content { max-width:800px; background:rgba(0,0,0,0.3); padding:40px; border-radius:30px; box-shadow:0 0 25px rgba(0,0,0,0.5); text-align:center; animation:fadeIn 1s ease; }
+a { display:inline-block; margin-top:20px; background:#fff; color:#56ab2f; padding:12px 25px; border-radius:20px; text-decoration:none; font-weight:bold; transition:0.3s;}
+a:hover { background:#ffeb3b; color:#000; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+<header>{{ lesson.title }}</header>
+<div class="content">
+    <p>{{ lesson.content }}</p>
+    <a href="{{ url_for('quiz', lesson_id=lesson_id) }}">Take Quiz ➜</a>
+    <a href="{{ url_for('index') }}">⬅ Dashboard</a>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ lesson.title }} - Quiz</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+body { margin:0; font-family:'Arial',sans-serif; background:linear-gradient(to right,#4facfe,#00f2fe); color:#fff; display:flex; flex-direction:column; align-items:center; }
+header { font-size:3em; margin:50px 0; text-shadow:2px 2px 10px #000;}
+form { background:rgba(0,0,0,0.3); padding:30px; border-radius:25px; box-shadow:0 0 20px rgba(0,0,0,0.5); max-width:600px; width:90%; animation:fadeIn 1s ease; }
+p { font-size:1.3em; margin:15px 0;}
+input[type=radio] { margin-right:10px; }
+button { background:#fff; color:#4facfe; padding:12px 30px; border:none; border-radius:20px; cursor:pointer; font-weight:bold; transition:0.3s; }
+button:hover { background:#ffeb3b; color:#000; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+<header>{{ lesson.title }} - Quiz</header>
+<form method="post" onsubmit="launchConfetti()">
+    {% for q in lesson.quiz %}
+    <p>{{ loop.index }}. {{ q.question }}</p>
+    {% for opt in q.options %}
+    <label><input type="radio" name="q{{ loop.index0 }}" value="{{ opt }}"> {{ opt }}</label><br>
+    {% endfor %}
+    {% endfor %}
+    <button type="submit">Submit ✅</button>
+</form>
+
+<script>
+function launchConfetti(){
+    confetti({particleCount: 100, spread: 70, origin:{y:0.6}});
+}
+</script>
+</body>
+</html>
+

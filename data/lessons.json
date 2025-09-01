@@ -1,0 +1,29 @@
+[
+    {
+        "title": "Plant Trees",
+        "content": "Trees absorb CO2 and provide oxygen. Planting trees helps fight climate change.",
+        "quiz": [
+            {
+                "question": "What gas do trees absorb?",
+                "options": ["CO2", "O2", "N2"],
+                "answer": "CO2"
+            },
+            {
+                "question": "Why plant trees?",
+                "options": ["Reduce pollution", "Provide oxygen", "Both"],
+                "answer": "Both"
+            }
+        ]
+    },
+    {
+        "title": "Save Water",
+        "content": "Water conservation is crucial for the planet. Simple steps like fixing leaks help.",
+        "quiz": [
+            {
+                "question": "Why save water?",
+                "options": ["Planet needs it", "Waste less", "Both"],
+                "answer": "Both"
+            }
+        ]
+    }
+]
